@@ -189,19 +189,32 @@ function navTree(entries, strings) {
       .map(([name, child]) => ({ label: indexOf(child)?.title ?? humanize(name), url: indexOf(child)?.url, items: sections(child) })),
   ];
 
-  const typed = [...tree.children.entries()]
-    .filter(([name]) => DOC_TYPES.includes(name))
-    .sort(([a], [b]) => DOC_TYPES.indexOf(a) - DOC_TYPES.indexOf(b))
-    .map(([name, child]) => ({
-      label: strings[`doctype.${name}`] ?? humanize(name),
-      url: indexOf(child)?.url,
-      chapter: true,
-      items: packages(child),
-    }));
+  // A directory of document types ("chapters") lists its packages. A top-level
+  // directory that itself holds document-type directories is a module of a
+  // repository with several modules: a group titled by its index page.
+  const chapters = (node) =>
+    [...node.children.entries()]
+      .filter(([name]) => DOC_TYPES.includes(name))
+      .sort(([a], [b]) => DOC_TYPES.indexOf(a) - DOC_TYPES.indexOf(b))
+      .map(([name, child]) => ({
+        label: strings[`doctype.${name}`] ?? humanize(name),
+        url: indexOf(child)?.url,
+        chapter: true,
+        items: packages(child),
+      }));
+  const isModule = (node) => [...node.children.keys()].some((name) => DOC_TYPES.includes(name));
+  const typed = chapters(tree);
   const other = [...tree.children.entries()]
     .filter(([name]) => !DOC_TYPES.includes(name))
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([name, child]) => ({ label: indexOf(child)?.title ?? humanize(name), url: indexOf(child)?.url, items: sections(child) }));
+    .map(([name, child]) => ({
+      label: indexOf(child)?.title ?? humanize(name),
+      url: indexOf(child)?.url,
+      module: isModule(child),
+      items: isModule(child)
+        ? [...pages(child).sort((a, b) => a.page.localeCompare(b.page)).map((entry) => ({ label: entry.title, url: entry.url })), ...chapters(child)]
+        : sections(child),
+    }));
 
   return [
     ...(overview ? [{ label: overview.title, url: overview.url, overview: true }] : []),
@@ -249,8 +262,10 @@ for (const source of sources) {
       const title = fm.title ?? heading ?? humanize(page.split('/').at(-1));
       const url = route(locale, source, page);
       const [head, ...rest] = page.replace(/\.md$/, '').split('/');
-      const docType = rest.length && DOC_TYPES.includes(head) ? head : null;
-      const pkg = docType ? rest.join('/') : '';
+      // A module directory (several modules in one repository) holds its own chapters.
+      const typeAt = DOC_TYPES.includes(head) ? 0 : rest.length > 1 && DOC_TYPES.includes(rest[0]) ? 1 : -1;
+      const docType = typeAt === 0 ? (rest.length ? head : null) : typeAt === 1 ? rest[0] : null;
+      const pkg = typeAt === 0 ? rest.join('/') : typeAt === 1 ? rest.slice(1).join('/') : '';
       navEntries.push({ page, title, url });
       const meta = {
         title,

@@ -725,82 +725,90 @@ msgid "A repository may add the chapters `conformance/` (what a standard or spec
 msgstr "リポジトリは `conformance/`（標準や仕様が何を要求し、パッケージがそれをどう満たすか）、`performance/`（測定結果とその方法）、`integration/`（他のパッケージがどう利用するか）の章を追加できます。章には、その章を紹介する `index.md` を置けます。それ以外の章を設けるには、`conventions.md` に規則が必要です。"
 
 #: manual/contribute/documentation_standard.md:62
+msgid "Repositories with several modules"
+msgstr "複数のモジュールを持つリポジトリ"
+
+#: manual/contribute/documentation_standard.md:64
+msgid "A repository that holds several modules gives each module a directory under `manual/`, named like the module (the part of its name after the organization), for example `manual/floating/` and `manual/floating-tools/`. The directory has an `index.md` titled with the module name and holds the chapters of that module, with the rules above applied inside it; packages are named relative to the module's source root. The site shows each module as a group in the sidebar. Chapters that record evidence about the whole repository, such as `conformance/` and `performance/`, may stay at the top of `manual/`. A repository with one module keeps its chapters at the top."
+msgstr "リポジトリが複数のモジュールを含む場合、各モジュールに `manual/` 直下のディレクトリを与え、モジュール名(組織名より後の部分)と同じ名前にします。例: `manual/floating/` と `manual/floating-tools/`。このディレクトリにはモジュール名を題名とする `index.md` を置き、そのモジュールの章を収め、上記の規則をディレクトリ内で適用します。パッケージ名はモジュールのソースルートからの相対パスです。サイトは各モジュールをサイドバーのグループとして表示します。`conformance/` や `performance/` のように、リポジトリ全体についての根拠を記す章は `manual/` の最上位に置いてかまいません。モジュールが一つだけのリポジトリは、章を最上位に置きます。"
+
+#: manual/contribute/documentation_standard.md:66
 msgid "Guides"
 msgstr "ガイド"
 
-#: manual/contribute/documentation_standard.md:64
+#: manual/contribute/documentation_standard.md:68
 msgid "Pages directly under `manual/` are guides that span packages: `getting_started.md`, `architecture.md`, `verification.md` and similar. Use lowercase file names with underscores between words."
 msgstr "`manual/` 直下のページは、パッケージをまたぐガイドです（`getting_started.md`、`architecture.md`、`verification.md` など）。ファイル名は小文字とし、単語の間はアンダースコアでつなぎます。"
 
-#: manual/contribute/documentation_standard.md:66
+#: manual/contribute/documentation_standard.md:70
 msgid "Page structure"
 msgstr "ページの構成"
 
-#: manual/contribute/documentation_standard.md:68
+#: manual/contribute/documentation_standard.md:72
 msgid "A page starts with exactly one level-one heading. It is the page title."
 msgstr "ページはちょうど 1 つのレベル 1 見出しで始めます。これがページのタイトルです。"
 
-#: manual/contribute/documentation_standard.md:69
+#: manual/contribute/documentation_standard.md:73
 msgid "Headings use sentence case: \"Design decisions\", not \"Design Decisions\"."
 msgstr "見出しは文頭だけを大文字にします。「Design Decisions」ではなく「Design decisions」と書きます。"
 
-#: manual/contribute/documentation_standard.md:70
+#: manual/contribute/documentation_standard.md:74
 msgid "Do not skip heading levels."
 msgstr "見出しのレベルを飛ばさないでください。"
 
-#: manual/contribute/documentation_standard.md:71
+#: manual/contribute/documentation_standard.md:75
 msgid "An API page lists each item under a heading named after it, in code: ``## `Hom::then` ``. The first sentence after the heading states what the item does."
 msgstr "API ページでは、各項目をその名前をコードとして書いた見出しの下に記述します（``## `Hom::then` ``）。見出しの直後の 1 文で、その項目が何をするかを述べます。"
 
-#: manual/contribute/documentation_standard.md:72
+#: manual/contribute/documentation_standard.md:76
 msgid "A design page ends with its boundaries: what the package deliberately does not do."
 msgstr "設計ページは、その境界、つまりパッケージが意図的に行わないことで締めくくります。"
 
-#: manual/contribute/documentation_standard.md:73
+#: manual/contribute/documentation_standard.md:77
 msgid "A tutorial states its goal in the first paragraph and ends with where to go next."
 msgstr "チュートリアルは最初の段落で目標を述べ、最後に次に読むべきところを示します。"
 
-#: manual/contribute/documentation_standard.md:75
+#: manual/contribute/documentation_standard.md:79
 msgid "Front matter is optional. When present it may set `title` (when the navigation label should differ from the heading) and `description` (one sentence for search results). Both are translated."
 msgstr "フロントマターは任意です。ある場合は `title`（ナビゲーションのラベルを見出しと変えたいとき）と `description`（検索結果用の 1 文）を設定できます。どちらも翻訳されます。"
 
-#: manual/contribute/documentation_standard.md:77
+#: manual/contribute/documentation_standard.md:81
 msgid "Links"
 msgstr "リンク"
 
-#: manual/contribute/documentation_standard.md:79
+#: manual/contribute/documentation_standard.md:83
 msgid "Link to other pages with relative paths to the Markdown file: `[design](../design/core.md)`, `[overview](../index.md)`. The site turns them into the right route for every language. Link to other repositories with absolute site URLs such as `https://lunaflow.cn/en/luna-generic/`. Link to source code with a relative path out of `doc/`, for example `../../src/hom.mbt`; the site turns it into a GitHub link."
 msgstr "他のページへは、Markdown ファイルへの相対パスでリンクします（`[design](../design/core.md)`、`[overview](../index.md)`）。サイトがそれを各言語の正しいルートに変換します。他のリポジトリへは、`https://lunaflow.cn/en/luna-generic/` のようなサイトの絶対 URL でリンクします。ソースコードへは、`../../src/hom.mbt` のように `doc/` の外へ出る相対パスでリンクします。サイトがそれを GitHub へのリンクに変換します。"
 
-#: manual/contribute/documentation_standard.md:81
+#: manual/contribute/documentation_standard.md:85
 msgid "Checks"
 msgstr "チェック"
 
-#: manual/contribute/documentation_standard.md:83
+#: manual/contribute/documentation_standard.md:87
 msgid "`lunadoc check` fails when:"
 msgstr "`lunadoc check` は次の場合に失敗します。"
 
-#: manual/contribute/documentation_standard.md:85
+#: manual/contribute/documentation_standard.md:89
 msgid "`conf.json` or `manual/index.md` is missing;"
 msgstr "`conf.json` または `manual/index.md` がない。"
 
-#: manual/contribute/documentation_standard.md:86
+#: manual/contribute/documentation_standard.md:90
 msgid "the retired per-language layout is present;"
 msgstr "廃止された言語別ディレクトリの構成が残っている。"
 
-#: manual/contribute/documentation_standard.md:87
+#: manual/contribute/documentation_standard.md:91
 msgid "the catalogs do not match the English source;"
 msgstr "翻訳カタログが英語のソースと一致しない。"
 
-#: manual/contribute/documentation_standard.md:88
+#: manual/contribute/documentation_standard.md:92
 msgid "a relative link points to a file that does not exist, or leaves the repository;"
 msgstr "相対リンクが存在しないファイルを指している、またはリポジトリの外を指している。"
 
-#: manual/contribute/documentation_standard.md:89
+#: manual/contribute/documentation_standard.md:93
 msgid "a Typst attachment does not compile (with `--compile`)."
 msgstr "Typst の添付ファイルがコンパイルできない（`--compile` 指定時）。"
 
-#: manual/contribute/documentation_standard.md:91
+#: manual/contribute/documentation_standard.md:95
 msgid "It warns about fuzzy translations and a missing summary."
 msgstr "fuzzy の翻訳や概要の欠落については警告を出します。"
 
