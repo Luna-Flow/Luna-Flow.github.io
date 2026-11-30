@@ -58,6 +58,44 @@ const pdfStrings = Object.fromEntries(
         </nav>
       </div>
     </aside>
+    <script is:inline>
+      // The sidebar is part of every page, so a link click reloads it. Keep its
+      // scroll position and which groups are open across the load, and bring the
+      // current page into view when it is not.
+      (function () {
+        var side = document.getElementById('sidebar');
+        if (!side) return;
+        var key = 'nav-state:' + location.pathname.split('/').slice(0, 3).join('/');
+        // Every page of a repository has the same sidebar, so a group's position is its key.
+        var groups = Array.prototype.slice.call(side.querySelectorAll('details'));
+        var keyOf = function (d) { return groups.indexOf(d); };
+        var state = null;
+        try { state = JSON.parse(sessionStorage.getItem(key)); } catch (e) {}
+        if (state) {
+          var open = new Set(state.open);
+          groups.forEach(function (d) {
+            var k = keyOf(d);
+            if (open.has(k)) d.open = true;
+            else if (state.closed.indexOf(k) >= 0 && !d.querySelector('[aria-current="page"]')) d.open = false;
+          });
+          side.scrollTop = state.top;
+        }
+        var current = side.querySelector('[aria-current="page"]');
+        if (current) {
+          var box = side.getBoundingClientRect();
+          var at = current.getBoundingClientRect();
+          if (at.top < box.top || at.bottom > box.bottom) current.scrollIntoView({ block: 'center' });
+        }
+        var save = function () {
+          var open = [];
+          var closed = [];
+          groups.forEach(function (d) { (d.open ? open : closed).push(keyOf(d)); });
+          try { sessionStorage.setItem(key, JSON.stringify({ top: side.scrollTop, open: open, closed: closed })); } catch (e) {}
+        };
+        addEventListener('pagehide', save);
+        side.addEventListener('click', save);
+      })();
+    </script>
 
     <main id="content" class="doc-main">
       <article class:list={['doc', toc.length > 1 && 'has-toc']} data-pagefind-body data-pagefind-meta={`repo:${isSite ? '' : data.repoTitle}`}>
