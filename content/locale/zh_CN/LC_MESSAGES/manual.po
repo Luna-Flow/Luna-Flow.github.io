@@ -725,82 +725,90 @@ msgid "A repository may add the chapters `conformance/` (what a standard or spec
 msgstr "仓库可以添加以下章节：`conformance/`（某个标准或规范有哪些要求，以及包如何满足它们）、`performance/`（测量结果及其方法）和 `integration/`（其他包如何使用某个包）。章节可以有一个介绍该章的 `index.md`。其他章节需要在 `conventions.md` 中制定规则。"
 
 #: manual/contribute/documentation_standard.md:62
+msgid "Repositories with several modules"
+msgstr "包含多个模块的仓库"
+
+#: manual/contribute/documentation_standard.md:64
+msgid "A repository that holds several modules gives each module a directory under `manual/`, named like the module (the part of its name after the organization), for example `manual/floating/` and `manual/floating-tools/`. The directory has an `index.md` titled with the module name and holds the chapters of that module, with the rules above applied inside it; packages are named relative to the module's source root. The site shows each module as a group in the sidebar. Chapters that record evidence about the whole repository, such as `conformance/` and `performance/`, may stay at the top of `manual/`. A repository with one module keeps its chapters at the top."
+msgstr "一个仓库包含多个模块时,每个模块在 `manual/` 下有一个目录,目录名与模块名一致(取模块名中组织名之后的部分),例如 `manual/floating/` 和 `manual/floating-tools/`。该目录有一个以模块名为标题的 `index.md`,并存放该模块的各章节,章节规则在目录内同样适用;包名相对于该模块的源码根目录。网站在侧边栏中把每个模块显示为一个分组。记录整个仓库证据的章节,例如 `conformance/` 和 `performance/`,可以留在 `manual/` 顶层。只有一个模块的仓库把章节放在顶层。"
+
+#: manual/contribute/documentation_standard.md:66
 msgid "Guides"
 msgstr "指南"
 
-#: manual/contribute/documentation_standard.md:64
+#: manual/contribute/documentation_standard.md:68
 msgid "Pages directly under `manual/` are guides that span packages: `getting_started.md`, `architecture.md`, `verification.md` and similar. Use lowercase file names with underscores between words."
 msgstr "直接位于 `manual/` 下的页面是跨包的指南：`getting_started.md`、`architecture.md`、`verification.md` 等。文件名使用小写，单词之间用下划线分隔。"
 
-#: manual/contribute/documentation_standard.md:66
+#: manual/contribute/documentation_standard.md:70
 msgid "Page structure"
 msgstr "页面结构"
 
-#: manual/contribute/documentation_standard.md:68
+#: manual/contribute/documentation_standard.md:72
 msgid "A page starts with exactly one level-one heading. It is the page title."
 msgstr "页面以恰好一个一级标题开头，它就是页面标题。"
 
-#: manual/contribute/documentation_standard.md:69
+#: manual/contribute/documentation_standard.md:73
 msgid "Headings use sentence case: \"Design decisions\", not \"Design Decisions\"."
 msgstr "标题使用句子式大小写：写作“Design decisions”，而不是“Design Decisions”。"
 
-#: manual/contribute/documentation_standard.md:70
+#: manual/contribute/documentation_standard.md:74
 msgid "Do not skip heading levels."
 msgstr "不要跳过标题级别。"
 
-#: manual/contribute/documentation_standard.md:71
+#: manual/contribute/documentation_standard.md:75
 msgid "An API page lists each item under a heading named after it, in code: ``## `Hom::then` ``. The first sentence after the heading states what the item does."
 msgstr "API 页面将每一项列在以其名称（以代码形式书写）命名的标题下：``## `Hom::then` ``。标题后的第一句说明该项的作用。"
 
-#: manual/contribute/documentation_standard.md:72
+#: manual/contribute/documentation_standard.md:76
 msgid "A design page ends with its boundaries: what the package deliberately does not do."
 msgstr "设计页面以其边界结尾：说明该包有意不做的事情。"
 
-#: manual/contribute/documentation_standard.md:73
+#: manual/contribute/documentation_standard.md:77
 msgid "A tutorial states its goal in the first paragraph and ends with where to go next."
 msgstr "教程在第一段说明其目标，并在结尾指出接下来该去哪里。"
 
-#: manual/contribute/documentation_standard.md:75
+#: manual/contribute/documentation_standard.md:79
 msgid "Front matter is optional. When present it may set `title` (when the navigation label should differ from the heading) and `description` (one sentence for search results). Both are translated."
 msgstr "Front matter 是可选的。如果存在，它可以设置 `title`（当导航标签需要与标题不同时）和 `description`（用于搜索结果的一句话）。两者都会被翻译。"
 
-#: manual/contribute/documentation_standard.md:77
+#: manual/contribute/documentation_standard.md:81
 msgid "Links"
 msgstr "链接"
 
-#: manual/contribute/documentation_standard.md:79
+#: manual/contribute/documentation_standard.md:83
 msgid "Link to other pages with relative paths to the Markdown file: `[design](../design/core.md)`, `[overview](../index.md)`. The site turns them into the right route for every language. Link to other repositories with absolute site URLs such as `https://lunaflow.cn/en/luna-generic/`. Link to source code with a relative path out of `doc/`, for example `../../src/hom.mbt`; the site turns it into a GitHub link."
 msgstr "使用指向 Markdown 文件的相对路径链接到其他页面：`[design](../design/core.md)`、`[overview](../index.md)`。站点会为每种语言将它们转换为正确的路由。使用站点的绝对 URL 链接到其他仓库，例如 `https://lunaflow.cn/en/luna-generic/`。使用从 `doc/` 向外的相对路径链接到源代码，例如 `../../src/hom.mbt`；站点会将其转换为 GitHub 链接。"
 
-#: manual/contribute/documentation_standard.md:81
+#: manual/contribute/documentation_standard.md:85
 msgid "Checks"
 msgstr "检查"
 
-#: manual/contribute/documentation_standard.md:83
+#: manual/contribute/documentation_standard.md:87
 msgid "`lunadoc check` fails when:"
 msgstr "`lunadoc check` 在以下情况下会失败："
 
-#: manual/contribute/documentation_standard.md:85
+#: manual/contribute/documentation_standard.md:89
 msgid "`conf.json` or `manual/index.md` is missing;"
 msgstr "缺少 `conf.json` 或 `manual/index.md`；"
 
-#: manual/contribute/documentation_standard.md:86
+#: manual/contribute/documentation_standard.md:90
 msgid "the retired per-language layout is present;"
 msgstr "存在已废弃的按语言分目录布局；"
 
-#: manual/contribute/documentation_standard.md:87
+#: manual/contribute/documentation_standard.md:91
 msgid "the catalogs do not match the English source;"
 msgstr "翻译目录与英文源不一致；"
 
-#: manual/contribute/documentation_standard.md:88
+#: manual/contribute/documentation_standard.md:92
 msgid "a relative link points to a file that does not exist, or leaves the repository;"
 msgstr "相对链接指向不存在的文件，或指向仓库之外；"
 
-#: manual/contribute/documentation_standard.md:89
+#: manual/contribute/documentation_standard.md:93
 msgid "a Typst attachment does not compile (with `--compile`)."
 msgstr "Typst 附件无法编译（使用 `--compile` 时）。"
 
-#: manual/contribute/documentation_standard.md:91
+#: manual/contribute/documentation_standard.md:95
 msgid "It warns about fuzzy translations and a missing summary."
 msgstr "它还会对 fuzzy 译文和缺失的摘要发出警告。"
 

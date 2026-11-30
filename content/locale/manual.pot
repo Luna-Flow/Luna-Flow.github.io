@@ -725,82 +725,90 @@ msgid "A repository may add the chapters `conformance/` (what a standard or spec
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:62
-msgid "Guides"
+msgid "Repositories with several modules"
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:64
-msgid "Pages directly under `manual/` are guides that span packages: `getting_started.md`, `architecture.md`, `verification.md` and similar. Use lowercase file names with underscores between words."
+msgid "A repository that holds several modules gives each module a directory under `manual/`, named like the module (the part of its name after the organization), for example `manual/floating/` and `manual/floating-tools/`. The directory has an `index.md` titled with the module name and holds the chapters of that module, with the rules above applied inside it; packages are named relative to the module's source root. The site shows each module as a group in the sidebar. Chapters that record evidence about the whole repository, such as `conformance/` and `performance/`, may stay at the top of `manual/`. A repository with one module keeps its chapters at the top."
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:66
-msgid "Page structure"
+msgid "Guides"
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:68
-msgid "A page starts with exactly one level-one heading. It is the page title."
-msgstr ""
-
-#: manual/contribute/documentation_standard.md:69
-msgid "Headings use sentence case: \"Design decisions\", not \"Design Decisions\"."
+msgid "Pages directly under `manual/` are guides that span packages: `getting_started.md`, `architecture.md`, `verification.md` and similar. Use lowercase file names with underscores between words."
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:70
-msgid "Do not skip heading levels."
-msgstr ""
-
-#: manual/contribute/documentation_standard.md:71
-msgid "An API page lists each item under a heading named after it, in code: ``## `Hom::then` ``. The first sentence after the heading states what the item does."
+msgid "Page structure"
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:72
-msgid "A design page ends with its boundaries: what the package deliberately does not do."
+msgid "A page starts with exactly one level-one heading. It is the page title."
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:73
-msgid "A tutorial states its goal in the first paragraph and ends with where to go next."
+msgid "Headings use sentence case: \"Design decisions\", not \"Design Decisions\"."
+msgstr ""
+
+#: manual/contribute/documentation_standard.md:74
+msgid "Do not skip heading levels."
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:75
-msgid "Front matter is optional. When present it may set `title` (when the navigation label should differ from the heading) and `description` (one sentence for search results). Both are translated."
+msgid "An API page lists each item under a heading named after it, in code: ``## `Hom::then` ``. The first sentence after the heading states what the item does."
+msgstr ""
+
+#: manual/contribute/documentation_standard.md:76
+msgid "A design page ends with its boundaries: what the package deliberately does not do."
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:77
-msgid "Links"
+msgid "A tutorial states its goal in the first paragraph and ends with where to go next."
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:79
-msgid "Link to other pages with relative paths to the Markdown file: `[design](../design/core.md)`, `[overview](../index.md)`. The site turns them into the right route for every language. Link to other repositories with absolute site URLs such as `https://lunaflow.cn/en/luna-generic/`. Link to source code with a relative path out of `doc/`, for example `../../src/hom.mbt`; the site turns it into a GitHub link."
+msgid "Front matter is optional. When present it may set `title` (when the navigation label should differ from the heading) and `description` (one sentence for search results). Both are translated."
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:81
-msgid "Checks"
+msgid "Links"
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:83
-msgid "`lunadoc check` fails when:"
+msgid "Link to other pages with relative paths to the Markdown file: `[design](../design/core.md)`, `[overview](../index.md)`. The site turns them into the right route for every language. Link to other repositories with absolute site URLs such as `https://lunaflow.cn/en/luna-generic/`. Link to source code with a relative path out of `doc/`, for example `../../src/hom.mbt`; the site turns it into a GitHub link."
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:85
-msgid "`conf.json` or `manual/index.md` is missing;"
-msgstr ""
-
-#: manual/contribute/documentation_standard.md:86
-msgid "the retired per-language layout is present;"
+msgid "Checks"
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:87
-msgid "the catalogs do not match the English source;"
-msgstr ""
-
-#: manual/contribute/documentation_standard.md:88
-msgid "a relative link points to a file that does not exist, or leaves the repository;"
+msgid "`lunadoc check` fails when:"
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:89
-msgid "a Typst attachment does not compile (with `--compile`)."
+msgid "`conf.json` or `manual/index.md` is missing;"
+msgstr ""
+
+#: manual/contribute/documentation_standard.md:90
+msgid "the retired per-language layout is present;"
 msgstr ""
 
 #: manual/contribute/documentation_standard.md:91
+msgid "the catalogs do not match the English source;"
+msgstr ""
+
+#: manual/contribute/documentation_standard.md:92
+msgid "a relative link points to a file that does not exist, or leaves the repository;"
+msgstr ""
+
+#: manual/contribute/documentation_standard.md:93
+msgid "a Typst attachment does not compile (with `--compile`)."
+msgstr ""
+
+#: manual/contribute/documentation_standard.md:95
 msgid "It warns about fuzzy translations and a missing summary."
 msgstr ""
 

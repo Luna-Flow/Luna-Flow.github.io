@@ -59,6 +59,10 @@ The page is named after the package path relative to the source root: the packag
 
 A repository may add the chapters `conformance/` (what a standard or specification requires and how a package meets it), `performance/` (measurements and their method) and `integration/` (how other packages use one). A chapter may have an `index.md` that introduces it. Other chapters need a rule in `conventions.md`.
 
+### Repositories with several modules
+
+A repository that holds several modules gives each module a directory under `manual/`, named like the module (the part of its name after the organization), for example `manual/floating/` and `manual/floating-tools/`. The directory has an `index.md` titled with the module name and holds the chapters of that module, with the rules above applied inside it; packages are named relative to the module's source root. The site shows each module as a group in the sidebar. Chapters that record evidence about the whole repository, such as `conformance/` and `performance/`, may stay at the top of `manual/`. A repository with one module keeps its chapters at the top.
+
 ### Guides
 
 Pages directly under `manual/` are guides that span packages: `getting_started.md`, `architecture.md`, `verification.md` and similar. Use lowercase file names with underscores between words.
